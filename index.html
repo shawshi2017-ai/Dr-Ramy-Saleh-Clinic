@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>عيادة أ.د. رامي صالح | طب الأطفال وغدد وسكر الأطفال</title>
+  <meta name="description" content="الموقع التعريفي لعيادة أ.د. رامي صالح، أستاذ واستشاري طب الأطفال وحديثي الولادة وغدد وسكر الأطفال.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #12304a;
+      --blue: #176b87;
+      --teal: #dff3f1;
+      --gold: #e9b95b;
+      --paper: #f5f9fb;
+      --white: #fff;
+      --muted: #617487;
+      --line: #e2ebf0;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--navy);
+      font-family: Tajawal, Arial, sans-serif;
+      line-height: 1.8;
+    }
+    a { color: inherit; }
+    .container { width: min(1100px, 92%); margin: auto; }
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      font-size: .9rem;
+      padding: 7px 0;
+    }
+    .topbar .container {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header {
+      background: rgba(255, 255, 255, .96);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 76px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.25rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .brand span { color: var(--blue); }
+    .links { display: flex; gap: 18px; align-items: center; }
+    .links a {
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .95rem;
+    }
+    .links a:hover { color: var(--blue); }
+    .menu-btn {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--navy);
+      cursor: pointer;
+      font: inherit;
+      font-size: 1.35rem;
+    }
+    .hero {
+      overflow: hidden;
+      padding: 66px 0 54px;
+      background:
+        radial-gradient(circle at 12% 20%, rgba(223, 243, 241, .95), transparent 30%),
+        linear-gradient(120deg, #f7fbfc, #eaf4f7);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr .65fr;
+      gap: 34px;
+      align-items: center;
+    }
+    .eyebrow { color: var(--blue); font-weight: 800; }
+    .hero h1 {
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      line-height: 1.2;
+      margin: 8px 0 15px;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 650px;
+    }
+    .badge {
+      display: inline-block;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 15px;
+      margin: 5px 0 0 5px;
+      font-weight: 700;
+    }
+    .portrait {
+      min-height: 300px;
+      border-radius: 38% 38% 24px 24px;
+      background: linear-gradient(145deg, #c9e8e6, #f8e9c8);
+      display: grid;
+      place-items: center;
+      border: 8px solid #fff;
+      box-shadow: 0 18px 50px rgba(18, 48, 74, .12);
+      color: var(--blue);
+      text-align: center;
+      padding: 25px;
+    }
+    .portrait strong { display: block; font-size: 1.35rem; color: var(--navy); }
+    .portrait img {
+      width: 210px;
+      height: 210px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 50%;
+      border: 7px solid rgba(255,255,255,.9);
+      box-shadow: 0 10px 30px rgba(18,48,74,.12);
+      display: none;
+      margin: 0 auto 12px;
+    }
+    .portrait img.visible { display: block; }
+    .portrait-symbol {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 12px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .75);
+      font-size: 3.2rem;
+      line-height: 1;
+    }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 11px 22px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 800;
+      background: var(--blue);
+      color: #fff;
+      transition: .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(23, 107, 135, .16); }
+    .btn.light { background: #fff; color: var(--navy); border: 1px solid var(--line); }
+    section { padding: 48px 0; }
+    .section-title { margin: 0 0 7px; font-size: 2rem; }
+    .lead { margin: 0 0 24px; color: var(--muted); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 8px 25px rgba(18, 48, 74, .05);
+    }
+    .card h3 { margin: 0 0 7px; color: var(--blue); }
+    .card p { margin: 0; color: var(--muted); }
+    .icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: var(--teal);
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+    }
+    .tint { background: #edf5f7; }
+    .vax {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .vax .card { padding: 16px 19px; color: var(--muted); }
+    .vax strong { display: block; color: var(--blue); }
+    .note {
+      background: #fff8e8;
+      border-right: 4px solid var(--gold);
+      padding: 13px 17px;
+      border-radius: 10px;
+      margin-top: 16px;
+    }
+    .schedule {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 9px;
+    }
+    .day {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      text-align: center;
+      padding: 13px 5px;
+    }
+    .day b { display: block; }
+    .day small { color: var(--muted); }
+    .day.off {
+      background: transparent;
+      border-style: dashed;
+      color: var(--muted);
+    }
+    .hospital {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .hospital .card { border-top: 4px solid var(--gold); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .phone {
+      font-size: 1.5rem;
+      font-weight: 800;
+      direction: ltr;
+      text-align: right;
+      display: block;
+      text-decoration: none;
+      color: var(--blue);
+      line-height: 1.5;
+    }
+    .address { font-size: 1.1rem; font-weight: 700; }
+    .disclaimer {
+      font-size: .92rem;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      padding-top: 15px;
+      margin-top: 20px;
+    }
+    footer {
+      background: var(--navy);
+      color: #eaf2f6;
+      padding: 25px 0;
+      text-align: center;
+    }
+    @media (max-width: 800px) {
+      .topbar .container { justify-content: center; text-align: center; }
+      .topbar span:first-child { display: none; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .portrait { min-height: 220px; }
+      .grid, .hospital { grid-template-columns: 1fr 1fr; }
+      .schedule { grid-template-columns: repeat(4, 1fr); }
+      .menu-btn { display: grid; place-items: center; }
+      nav { position: relative; min-height: 68px; }
+      .links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        right: 0;
+        left: 0;
+        padding: 12px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: 0 16px 40px rgba(18, 48, 74, .12);
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .links.open { display: flex; }
+      .links a { padding: 8px 10px; }
+      nav > .btn { display: none; }
+    }
+    @media (max-width: 520px) {
+      .grid, .hospital, .vax, .contact-grid { grid-template-columns: 1fr; }
+      .hero { padding: 42px 0; }
+      .schedule { grid-template-columns: repeat(2, 1fr); }
+      .brand { font-size: 1.08rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <span>الموقع التعريفي لعيادة أ.د. رامي صالح</span>
+      <span>للطوارئ والحالات العاجلة: يرجى التوجه لأقرب مستشفى</span>
+    </div>
+  </div>
+  <header>
+    <nav class="container" aria-label="التنقل الرئيسي">
+      <a class="brand" href="#"><span>عيادة</span> د. رامي صالح</a>
+      <button class="menu-btn" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+      <div class="links">
+        <a href="#about">عن الدكتور</a>
+        <a href="#services">الخدمات</a>
+        <a href="#vaccines">التطعيمات</a>
+        <a href="#schedule">المواعيد</a>
+        <a href="#contact">التواصل</a>
+      </div>
+      <a class="btn" href="#contact">تواصل معنا</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">رعاية طبية متخصصة للأطفال</div>
+          <h1 id="doctorName">أ.د. رامي صالح</h1>
+          <p><b id="heroSubtitle">أستاذ واستشاري طب الأطفال وحديثي الولادة، وغدد وسكر الأطفال</b><br>
+            مستشفى كلية الطب للقوات المسلحة</p>
+          <span class="badge">طب الأطفال وحديثو الولادة</span>
+          <span class="badge">غدد وسكر الأطفال</span>
+          <div class="actions">
+            <a class="btn" href="#schedule">مواعيد العيادة</a>
+            <a class="btn light" href="#contact">العنوان وطرق التواصل</a>
+          </div>
+        </div>
+        <div class="portrait">
+          <div>
+            <img id="doctorPhoto" alt="صورة الدكتور رامي صالح">
+            <div class="portrait-symbol" id="portraitSymbol">✚</div>
+            <strong>عيادة أ.د. رامي صالح</strong>
+            رعاية واهتمام بصحة طفلك
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">عن الدكتور رامي صالح</h2>
+        <p class="lead">الخبرة والتخصص في رعاية الأطفال وحديثي الولادة.</p>
+        <div class="card">
+          <p>دكتوراه طب الأطفال وحديثي الولادة، القصر العيني (أبو الريش)، جامعة القاهرة.</p>
+          <p>تخصص دقيق غدد صماء وسكر الأطفال بكلية الطب بالقوات المسلحة.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="tint">
+      <div class="container">
+        <h2 class="section-title">خدمات العيادة</h2>
+        <p class="lead">الخدمات المتاحة بالعيادة.</p>
+        <div class="grid">
+          <article class="card">
+            <div class="icon">🧸</div>
+            <h3>الأطفال وحديثو الولادة</h3>
+            <p>كشف ومتابعة الأطفال من أول يوم.</p>
+          </article>
+          <article class="card">
+            <div class="icon">🩺</div>
+            <h3>غدد وسكر الأطفال</h3>
+            <p>كشف ومتابعة حالات الغدد الصماء والسكر.</p>
+          </article>
+          <article class="card">
+            <div class="icon">💉</div>
+            <h3>التطعيمات الإضافية</h3>
+            <p>متوفرة بالعيادة بحجز مسبق فقط لضمان توافر الجرعة.</p>
+            <a href="#vaccines">شاهد الجدول ←</a>
+          </article>
+          <article class="card">
+            <div class="icon">🗣️</div>
+            <h3>التخاطب وتنمية المهارات</h3>
+            <p>مع د. تغريد: التخاطب وتأخر الكلام، تنمية المهارات، تعديل السلوك، التأهيل قبل المدرسة، تعديل الحروف، وصعوبات التعلم.</p>
+            <p style="margin-top:9px"><b>كل سبت بحجز مسبق: 01145547639</b></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="vaccines">
+      <div class="container">
+        <h2 class="section-title">جدول التطعيمات الإضافية</h2>
+        <p class="lead">يرجى التواصل مع العيادة للتأكد من التوافر والجدول المناسب لطفلك.</p>
+        <div class="vax">
+          <div class="card"><strong>الروتا (النزلات المعوية)</strong>جرعتان: الشهر الثالث والشهر الخامس.</div>
+          <div class="card"><strong>الالتهاب الرئوي</strong>جرعتان: الشهر السابع والشهر التاسع.</div>
+          <div class="card"><strong>الالتهاب السحائي</strong>جرعة واحدة: الشهر الثامن.</div>
+          <div class="card"><strong>الجديري المائي</strong>جرعتان بينهما 6 شهور، بداية من الشهر 13.</div>
+          <div class="card"><strong>الالتهاب الكبدي (أ)</strong>جرعتان بينهما 6 شهور، بداية من الشهر 14.</div>
+        </div>
+        <div class="note">جميع التطعيمات بحجز مسبق فقط، لضمان توافر الجرعة لطفلك. يُرجى تأكيد المواعيد والجرعات مع الطبيب.</div>
+      </div>
+    </section>
+
+    <section id="schedule" class="tint">
+      <div class="container">
+        <h2 class="section-title">مواعيد عيادة الهرم</h2>
+        <p class="lead">الدخول بأولوية الحضور.</p>
+        <div class="schedule">
+          <div class="day"><b>السبت</b><small>7 – 11 مساءً</small></div>
+          <div class="day"><b>الأحد</b><small>7 – 11 مساءً</small></div>
+          <div class="day off"><b>الاثنين</b><small>إجازة</small></div>
+          <div class="day"><b>الثلاثاء</b><small>7 – 11 مساءً</small></div>
+          <div class="day"><b>الأربعاء</b><small>7 – 11 مساءً</small></div>
+          <div class="day"><b>الخميس</b><small>7 – 11 مساءً</small></div>
+          <div class="day off"><b>الجمعة</b><small>إجازة</small></div>
+        </div>
+        <div class="note">لا يوجد حجز مسبق للكشف بالتليفون. الدخول بأولوية الحضور.</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">مواعيد الدكتور في المستشفيات</h2>
+        <div class="hospital">
+          <div class="card"><h3>مستشفى الجلاء العسكري</h3><p>السبت، 9 – 11 صباحاً</p></div>
+          <div class="card"><h3>مستشفى الجنزوري</h3><p>السبت، 12 – 2 ظهراً</p></div>
+          <div class="card"><h3>مستشفى كلية الطب بالقوات المسلحة، ألماظة</h3><p>الأحد، 10 – 12</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tint">
+      <div class="container">
+        <h2 class="section-title">أخبار الدكتور</h2>
+        <div class="grid" id="newsGrid">
+          <div class="card"><h3>بودكاست «حكاية نمو»</h3><p>ديسمبر 2026: الحلقة الأولى مع د. محمد عبدالمنصف.</p></div>
+          <div class="card"><h3>مؤتمر Pediatrics Update السابع</h3><p>5 نوفمبر 2026: شارك أ.د. رامي صالح في رئاسة إحدى جلسات غدد وسكر الأطفال.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">التواصل والعنوان</h2>
+        <p class="lead">للتواصل والاستفسار عن العيادة.</p>
+        <div class="contact-grid">
+          <div class="card">
+            <h3>أرقام التواصل</h3>
+            <a class="phone" href="tel:01007211375" data-phone>01007211375</a>
+            <a class="phone" href="tel:01145547639" data-phone>01145547639</a>
+            <a class="phone" href="tel:01001478300" data-phone>01001478300</a>
+            <div class="actions">
+              <a class="btn" id="whatsappLink" href="https://wa.me/201007211375" target="_blank" rel="noopener">واتساب</a>
+            </div>
+          </div>
+          <div class="card">
+            <h3>عنوان العيادة</h3>
+            <p class="address" id="clinicAddress">66 شارع ترسا، الهرم، عمارة مونجيني، الدور الأول، الجيزة</p>
+            <a class="btn light" href="https://goo.gl/maps/wu3Jvm1f7FzZ8H32A" target="_blank" rel="noopener">افتح الموقع على الخريطة</a>
+          </div>
+        </div>
+        <p class="disclaimer">الموقع للتوعية ومستجدات العيادة فقط، وليس لتقديم الاستشارات الطبية. المعلومات والمواعيد قابلة للتغيير؛ يرجى التأكد من العيادة قبل الزيارة.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© عيادة أ.د. رامي صالح — جميع الحقوق محفوظة</div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector('.menu-btn');
+    const menu = document.querySelector('.links');
+    menuButton.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(open));
+      menuButton.setAttribute('aria-label', open ? 'إغلاق القائمة' : 'فتح القائمة');
+    });
+    menu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        menu.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    async function loadClinicContent() {
+      try {
+        const response = await fetch('/api/content');
+        if (!response.ok) return;
+        const content = await response.json();
+
+        if (content.doctorName) document.getElementById('doctorName').textContent = content.doctorName;
+        if (content.heroSubtitle) document.getElementById('heroSubtitle').textContent = content.heroSubtitle;
+        if (content.clinicAddress) document.getElementById('clinicAddress').textContent = content.clinicAddress;
+
+        if (content.whatsapp) {
+          document.getElementById('whatsappLink').href = `https://wa.me/${content.whatsapp}`;
+        }
+
+        if (content.doctorImage) {
+          const photo = document.getElementById('doctorPhoto');
+          photo.src = content.doctorImage;
+          photo.classList.add('visible');
+          document.getElementById('portraitSymbol').style.display = 'none';
+        }
+
+        const phoneElements = [...document.querySelectorAll('[data-phone]')];
+        phoneElements.forEach((element, index) => {
+          if (content.phones && content.phones[index]) {
+            element.textContent = content.phones[index];
+            element.href = `tel:${content.phones[index]}`;
+          } else {
+            element.remove();
+          }
+        });
+
+        if (Array.isArray(content.news)) {
+          const grid = document.getElementById('newsGrid');
+          grid.innerHTML = content.news.map(item => `
+            <div class="card">
+              <h3>${escapeHtml(item.title || '')}</h3>
+              <p>${escapeHtml(item.text || '')}</p>
+            </div>
+          `).join('');
+        }
+      } catch (error) {
+        console.warn('تعذر تحميل محتوى العيادة', error);
+      }
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+      })[char]);
+    }
+
+    loadClinicContent();
+  </script>
+</body>
+</html>
